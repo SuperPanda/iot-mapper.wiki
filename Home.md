@@ -12,7 +12,7 @@ Create IAM user
 Add Access keys
 IAM add permissions
 "The AWS Access Key needs a subscription"
-
+https://github.com/allenhwkim/angularjs-google-maps
 
 Install AWS CLI
 Install NodeJS
