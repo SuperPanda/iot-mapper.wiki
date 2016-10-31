@@ -8,6 +8,12 @@ Use cloud front as CDN for AngularJS page
 
 Setup... How to develop.
 Create an Amazon AWS account
+Create IAM user
+Add Access keys
+IAM add permissions
+"The AWS Access Key needs a subscription"
+
+
 Install AWS CLI
 Install NodeJS
 Install Serverless
