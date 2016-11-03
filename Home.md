@@ -1,5 +1,5 @@
 Add content from source code here...
-
+https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificates-on-aws-iot/
 Step 1.
 https://aws.amazon.com/blogs/compute/implementing-a-serverless-aws-iot-backend-with-aws-lambda-and-amazon-dynamodb/
 ![](https://awscomputeblogimages.s3-us-west-2.amazonaws.com/IoTBackend_Picture1.png)
