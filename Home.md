@@ -1,3 +1,34 @@
+# Design
+## Simple to deploy
+- explain why CloudFormation is good for this
+- devices can be setup in bulk offline
+- Using own CA certificate to generate device certificate
+-- This allows for Just-in-time registration and bootstrapping
+-- The device can talk to the IoT platform because trust has already been established
+-- When devices connect for the first time, they are given an identity (for IoT shadow) and policies on what actions are permissible are attached
+## Serverless
+- If not in use, then there is no cost (double check)
+- IoT rules
+-- Record data to database
+-- Call Lambda functions to deal with registration
+- more...
+# CloudFormation Schematics 
+## As of version 4... (continuous integration with version control not yet implemented)
+![](https://github.com/SuperPanda/iot-mapper/diagrams/cloudformation-diagram-v4.png)
+# Use Cases
+- Tracking Items
+- Analytics/Simulation
+# Tutorials
+
+AWS CloudFormation Master Class https://www.youtube.com/watch?v=6R44BADNJA8
+
+AWS re:Invent 2015 - Amazon DynamoDB Deep Dive https://www.youtube.com/watch?v=ggDIat_FZtA 
+
+Rameez Loladia, 3 August 2016, Just-in-Time Registration of Device Certificates on AWS IoT
+https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificates-on-aws-iot/
+
+
+# Acknowledgements
 > Add content from source code here...
 Make sure when you zip the lambda functions, you zip the files not the folder
 - name the file index.js, make sure to create a bucket in us-east-1
@@ -5,9 +36,12 @@ Make sure when you zip the lambda functions, you zip the files not the folder
 This project has attempted to automate the tasks involved in JIT registration; and have attempted to turn the described infrastructure into a redeployable CloudFormation template.
 https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificates-on-aws-iot/
 https://aws.amazon.com/blogs/aws/new-just-in-time-certificate-registration-for-aws-iot/
-Step 1.
+
+## Idea to have an IoT Catalog
 https://aws.amazon.com/blogs/compute/implementing-a-serverless-aws-iot-backend-with-aws-lambda-and-amazon-dynamodb/
 ![](https://awscomputeblogimages.s3-us-west-2.amazonaws.com/IoTBackend_Picture1.png)
+
+## Not sure, I was using serverless to begin with I need to double check what i used
 https://serverlesscode.com/post/cloudformation-deploy-lambda-resources/
 
 -Use cloud front as CDN for AngularJS page- Used S3 bucket...
