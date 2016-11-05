@@ -20,11 +20,13 @@
 - Analytics/Simulation
 # Tutorials
 
-AWS CloudFormation Master Class https://www.youtube.com/watch?v=6R44BADNJA8
+## AWS CloudFormation Master Class
+[![AWS CloudFormation Master Class](https://img.youtube.com/vi/6R44BADNJA8/0.jpg)](https://www.youtube.com/watch?v=6R44BADNJA8)
 
-AWS re:Invent 2015 - Amazon DynamoDB Deep Dive https://www.youtube.com/watch?v=ggDIat_FZtA 
+## AWS re:Invent 2015 - Amazon DynamoDB Deep Dive 
+[![AWS re:Invent 2015 - Amazon DynamoDB Deep Dive](https://img.youtube.com/vi/ggDIat_FZtA/0.jpg)](https://www.youtube.com/watch?v=ggDIat_FZtA)
 
-Rameez Loladia, 3 August 2016, Just-in-Time Registration of Device Certificates on AWS IoT
+## Rameez Loladia, 3 August 2016, Just-in-Time Registration of Device Certificates on AWS IoT
 https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificates-on-aws-iot/
 
 
