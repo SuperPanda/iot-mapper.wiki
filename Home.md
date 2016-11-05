@@ -14,7 +14,7 @@
 - more...
 # CloudFormation Schematics 
 ## As of version 4... (continuous integration with version control not yet implemented)
-![](https://github.com/SuperPanda/iot-mapper/diagrams/cloudformation-diagram-v4.png)
+![](https://github.com/SuperPanda/iot-mapper/blob/master/diagrams/cloudformation-diagram-v4.png?raw=true)
 # Use Cases
 - Tracking Items
 - Analytics/Simulation
