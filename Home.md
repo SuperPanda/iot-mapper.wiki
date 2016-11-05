@@ -29,8 +29,15 @@
 ## Rameez Loladia, 3 August 2016, Just-in-Time Registration of Device Certificates on AWS IoT
 https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificates-on-aws-iot/
 
+# RTFM Resources
+## IoT Rules
+### IoT SQL
+### IoT Actions
+## CloudFormation
+
 
 # Acknowledgements
+Derived code from:
 > Add content from source code here...
 Make sure when you zip the lambda functions, you zip the files not the folder
 - name the file index.js, make sure to create a bucket in us-east-1
