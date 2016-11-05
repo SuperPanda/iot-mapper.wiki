@@ -46,13 +46,15 @@ https://serverlesscode.com/post/cloudformation-deploy-lambda-resources/
 
 -Use cloud front as CDN for AngularJS page- Used S3 bucket...
 
-Setup... How to develop.
+# Setup... How to deploy
 Create an Amazon AWS account
 Create IAM user
 Add Access keys
 IAM add permissions
 "The AWS Access Key needs a subscription"
+
 https://github.com/allenhwkim/angularjs-google-maps
+... Finish write up in necessary sections (e.g. web front-end, key generation) and link to pages ...
 
 ## What do you need?
 Install AWS CLI
