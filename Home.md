@@ -4,8 +4,9 @@ https://aws.amazon.com/blogs/aws/new-just-in-time-certificate-registration-for-a
 Step 1.
 https://aws.amazon.com/blogs/compute/implementing-a-serverless-aws-iot-backend-with-aws-lambda-and-amazon-dynamodb/
 ![](https://awscomputeblogimages.s3-us-west-2.amazonaws.com/IoTBackend_Picture1.png)
+https://serverlesscode.com/post/cloudformation-deploy-lambda-resources/
 
-Use cloud front as CDN for AngularJS page
+-Use cloud front as CDN for AngularJS page- Used S3 bucket...
 
 Setup... How to develop.
 Create an Amazon AWS account
@@ -19,5 +20,4 @@ Install AWS CLI
 Install NodeJS
 Install Serverless
 
-
-
+jq and openssl
