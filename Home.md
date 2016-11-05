@@ -1,4 +1,4 @@
-Add content from source code here...
+> Add content from source code here...
 Make sure when you zip the lambda functions, you zip the files not the folder
 - name the file index.js, make sure to create a bucket in us-east-1
 # This was a very useful guide to just in time registration
@@ -20,8 +20,9 @@ IAM add permissions
 "The AWS Access Key needs a subscription"
 https://github.com/allenhwkim/angularjs-google-maps
 
+## What do you need?
 Install AWS CLI
 Install NodeJS
-Install Serverless
-
 jq and openssl
+Cygwin?, Mac or Linux shell to run helper scripts
+
