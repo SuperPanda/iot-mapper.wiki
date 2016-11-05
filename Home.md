@@ -64,3 +64,4 @@ Install NodeJS
 jq and openssl
 Cygwin?, Mac or Linux shell to run helper scripts
 
+# Troubleshooting
