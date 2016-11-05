@@ -1,4 +1,5 @@
 Add content from source code here...
+Make sure when you zip the lambda functions, you zip the files not the folder
 https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificates-on-aws-iot/
 https://aws.amazon.com/blogs/aws/new-just-in-time-certificate-registration-for-aws-iot/
 Step 1.
