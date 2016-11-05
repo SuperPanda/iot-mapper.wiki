@@ -1,5 +1,8 @@
 Add content from source code here...
 Make sure when you zip the lambda functions, you zip the files not the folder
+- name the file index.js, make sure to create a bucket in us-east-1
+# This was a very useful guide to just in time registration
+This project has attempted to automate the tasks involved in JIT registration; and have attempted to turn the described infrastructure into a redeployable CloudFormation template.
 https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificates-on-aws-iot/
 https://aws.amazon.com/blogs/aws/new-just-in-time-certificate-registration-for-aws-iot/
 Step 1.
