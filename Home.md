@@ -18,8 +18,8 @@
 # Use Cases
 - Tracking Items
 - Analytics/Simulation
-# Tutorials
 
+# Tutorials
 ## AWS CloudFormation Master Class
 [![AWS CloudFormation Master Class](https://img.youtube.com/vi/6R44BADNJA8/0.jpg)](https://www.youtube.com/watch?v=6R44BADNJA8)
 
