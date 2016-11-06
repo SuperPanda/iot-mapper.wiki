@@ -72,3 +72,87 @@ jq and openssl
 Cygwin?, Mac or Linux shell to run helper scripts
 
 # Troubleshooting
+
+
+## Resources (move to wiki and review how much was used)
+[1] https://serverless.zone/iot-with-the-serverless-framework-e228fae87be
+If I am to use MQTT, we need to use X.509 certificates. The device gateway requires use of TLS 1.2.
+- IoT rule actions are used to invoke Lambda or DynamoDB. Uses DeviceId and timestamp as keys for the table.
+- Did not end up using serverless
+?[2] http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iam-user.html
+AWS::IAM::User is used to create a new user.
+
+[3] https://serverless.zone/an-abstracted-serverless-microservices-architecture-33706fabc516#.v4emm2npr
+Abstracted serverless microservice architecture. Serverless service is deployed using CloudFormation and creates APIs have a unique endpoint.
+
+[4] http://docs.aws.amazon.com/iot/latest/developerguide/iot-rule-actions.html
+AWS IoT Result Actions - what to do when an IoT rule is triggered
+
+[5] http://docs.aws.amazon.com/cloudsearch/latest/developerguide/searching-locations.html
+Searching and Ranking Results by Geographic Location in Amazon CloudSearch
+
+## BIGGEST HELP
+https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificates-on-aws-iot/
+
+## Code snippets used from:
+https://gist.github.com/johncmckim/5d149fb2416f38957c2d0e30f56c6aba
+
+## Implementation plan
+(Based on [1])
+
+StaticThing:
+  Type: AWS::IoT::Thing
+  Properties:
+    AttributePayload:
+      Attributes:
+        SensorType: someAttribute
+        LocationSrc: manual
+ 
+DynamicThing:
+  Type: AWS::IoT::Thing
+  Properties:
+    AttributePayload:
+      Attributes:
+        LocationSrc: auto
+
+StaticThingPolicy:
+  Properties:
+    PolicyDocument:
+      Version: "2016-10-31"
+      Statement
+       - Effect: Allow
+       Action: ["iot:Connect"]
+       Resource: ["${{custom.staticThingClientResource}}"]
+       - Effect: "Allow"
+       Action: ["iot:Publish"]
+       Resource: ["${{custom.staticThingMeasurementTopicResource}}"]
+
+
+DynamicThingPolicy:
+  Properties:
+    PolicyDocument:
+      Version: "2016-10-31"
+      Statement
+       - Effect: Allow
+       Action: ["iot:Connect"]
+       Resource: ["${{custom.dynamicThingClientResource}}"]
+       - Effect: "Allow"
+       Action: ["iot:Publish"]
+       Resource: ["${{custom.dynamicThingLocationTopicResource}}"]
+
+SensorPolicyPrincipalAttachmentCert:
+  Type: AWS::IoT::PolicyPrincipalAttachment
+  Properties:
+    ... etc
+
+
+(based on [3]) - not used
+serverless.yml
+functions:
+  getThing:
+    name:getThing
+    handler: things.get
+    event:
+      - http:
+        path: things
+        method: get
