@@ -3,7 +3,7 @@
 If you wish to make modifications or run... blah blah...
 - npm: needed for writing lambda functions, and installing testing and dev tools for front end
 - bower: used to install and manage javascript packages
-- jp: used to read output of aws commands in helper scripts
+- jp: used to read output of aws commands in helper scripts [jp installation instructions](https://stedolan.github.io/jq/download/)
 ## Front-end
 Need to sync front-end app folder once CloudFormation stack is installed.
 Helper scripts have been provided to inject your Maps API key and upload to the S3 bucket. [More... Add link to Front-End deployment readme](http://)
