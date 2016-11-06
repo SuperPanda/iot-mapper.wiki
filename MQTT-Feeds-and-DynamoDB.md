@@ -68,6 +68,13 @@ Use rules to republish topics from outside the AWS platform to AWS system topics
     }
 }
 ```
+For connection status, turn on Last Will and Testament; it will publish to the update:
+{
+    "reported":
+    {
+        "connected":"false"
+    }
+}
 http://docs.aws.amazon.com/iot/latest/developerguide/using-thing-shadows.html#update-thing-shadow
 ## Existing MQTT Feeds by AWS
 ### Enrolment of Device Certificate
@@ -96,3 +103,5 @@ TABLE -- CLIENT ID -- CERTIFICATE MAPPING
 Use ClientID to find certificate, use certificate to retrieve the name.
 
 Nice to have for extra features... but will hold out as long as possible.
+
+```To delete the thing shadow, publish an empty message to the $aws/things/myLightBulb/shadow/delete topic. ```
