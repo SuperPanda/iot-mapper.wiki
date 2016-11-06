@@ -97,6 +97,7 @@ topic(2)
 
 [2] http://stackoverflow.com/questions/27174271/what-is-the-clientid-needed-for
 What is ClientId for? Apparently ClientId allows for broker to know which notifications need to be pushed on next reconnection (persistent sessions) (cleanSession=false on CONNECT)
+https://aws.amazon.com/about-aws/whats-new/2013/09/05/announcing-amazon-dynamodb-geospatial-indexing/
 # DynamoDB
 TABLE -- NAME THE DEVICES -- CERTIFICATE MAPPING
 TABLE -- CLIENT ID -- CERTIFICATE MAPPING
