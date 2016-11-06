@@ -40,6 +40,7 @@ https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificate
 It should be noted that while this tutorial was followed closely to implement Just-in-time registration, a great deal of effort was made to implement the tutorial as a CloudFormation template (the tutorial assumes use of AWS console and cli, which were not used). Furthermore, instead of adding inline policies in the lambda function, CloudFormation policies are attached to certificates. While following the guide, more time was spent in the CloudFormation developer documentation.
 
 # RTFM Resources
+http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/DynamoDB/DocumentClient.html
 ## AWS IoT
 [IoT Developer Guide](http://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html)
 IoT SQL is performed on MQTT topics, see [IoT SQL Developer Guide](http://docs.aws.amazon.com/iot/latest/developerguide/iot-sql-reference.html).
