@@ -1,3 +1,4 @@
+Todo: Add instructions for key steps in READMEs through the project and link to them
 # Design
 ## Simple to deploy
 - non-functional
@@ -71,9 +72,6 @@ Add Access keys
 IAM add permissions
 "The AWS Access Key needs a subscription"
 
-https://github.com/allenhwkim/angularjs-google-maps
-... Finish write up in necessary sections (e.g. web front-end, key generation) and link to pages ...
-
 ## What do you need?
 Install AWS CLI
 Install NodeJS
@@ -81,6 +79,11 @@ jq and openssl
 Cygwin?, Mac or Linux shell to run helper scripts
 
 # Troubleshooting
+"The AWS Access Key needs a subscription" - contact support.
+... something about index not working with lambda in CloudWatch logs ... make sure to zip the contents of the function, and not the folder...
+
+# Acknowledgements
+https://github.com/allenhwkim/angularjs-google-maps
 
 
 # Resources (move to wiki and review how much was used)
