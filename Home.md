@@ -1,5 +1,6 @@
 # Design
 ## Simple to deploy
+- non-functional
 - explain why CloudFormation is good for this
 - devices can be setup in bulk offline
 - Using own CA certificate to generate device certificate
@@ -7,11 +8,14 @@
 -- The device can talk to the IoT platform because trust has already been established
 -- When devices connect for the first time, they are given an identity (for IoT shadow) and policies on what actions are permissible are attached
 ## Serverless
-- If not in use, then there is no cost (double check)
+- functional?
+- to meet this: If not in use, then there is no cost (double check) *NON-FUNCTIONAL REQUIREMENT*
 - IoT rules
 -- Record data to database
 -- Call Lambda functions to deal with registration
 - more...
+## Low Cost
+## Ability to track location of devices, ability to access the last available data point, record of data changes over time, ability for Just-in-time registration / zero-conf setup (Functional)
 # CloudFormation Schematics 
 ## As of version 4... (continuous integration with version control not yet implemented)
 ![](https://github.com/SuperPanda/iot-mapper/blob/master/diagrams/cloudformation-diagram-v4.png?raw=true)
