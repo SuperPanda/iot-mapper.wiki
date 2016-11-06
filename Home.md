@@ -9,6 +9,7 @@ AWS IoT, DynamoDB, CloudWatch, Lambda, S3
 -- This allows for Just-in-time registration and bootstrapping
 -- The device can talk to the IoT platform because trust has already been established
 -- When devices connect for the first time, they are given an identity (for IoT shadow) and policies on what actions are permissible are attached
+-- Extensible - scripts and helpers have been developed to aid in the AWS development process, to automatic packaging of scripts, device simulation tools (create and remove devices) to aid in bootstrap development - lots of tools.
 ## Serverless
 - functional?
 - to meet this: If not in use, then there is no cost (double check) *NON-FUNCTIONAL REQUIREMENT*
