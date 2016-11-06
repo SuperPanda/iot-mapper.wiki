@@ -1,4 +1,5 @@
 Todo: Add instructions for key steps in READMEs through the project and link to them
+AWS IoT, DynamoDB, CloudWatch, Lambda, S3
 # Design
 ## Simple to deploy
 - non-functional
