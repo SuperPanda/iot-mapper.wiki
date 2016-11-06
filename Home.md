@@ -43,9 +43,17 @@ It should be noted that while this tutorial was followed closely to implement Ju
 
 # RTFM Resources
 http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/DynamoDB/DocumentClient.html
+
 ## AWS IoT
-[IoT Developer Guide](http://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html)
+[IoT Developer Guide](http://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html).
+
 IoT SQL is performed on MQTT topics, see [IoT SQL Developer Guide](http://docs.aws.amazon.com/iot/latest/developerguide/iot-sql-reference.html).
+
+[MQTT data flows for IoT Shadow](http://docs.aws.amazon.com/iot/latest/developerguide/thing-shadow-data-flow.html) details how to publish and subscribe with MQTT to interact with the IoT Shadow.
+
+[IoT Shadow Topics](http://docs.aws.amazon.com/iot/latest/developerguide/using-thing-shadows.html) details how to use IoT shadow and instructions to trim message payload.
+
+
 
 ## CloudFormation
 When editing the CloudFormation template, whether in the CloudFormation designer view in the management console or via a text editor, check [AWS CloudFormation's Template Reference Guide](http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html)
@@ -91,6 +99,7 @@ https://github.com/allenhwkim/angularjs-google-maps
 
 
 # Resources (move to wiki and review how much was used)
+
 [0] https://blog.yadutaf.fr/2012/10/07/common-dynamodb-questionsmisconceptionsrecipes/
 Some DynamoDB recipes
 
