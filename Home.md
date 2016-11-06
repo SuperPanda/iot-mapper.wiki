@@ -14,6 +14,8 @@
 -- Record data to database
 -- Call Lambda functions to deal with registration
 - more...
+## Extensionable / Modular
+- Made possible in CloudFormation
 ## Low Cost
 ## Ability to track location of devices, ability to access the last available data point, record of data changes over time, ability for Just-in-time registration / zero-conf setup (Functional)
 # CloudFormation Schematics 
@@ -78,7 +80,7 @@ Cygwin?, Mac or Linux shell to run helper scripts
 # Troubleshooting
 
 
-## Resources (move to wiki and review how much was used)
+# Resources (move to wiki and review how much was used)
 [1] https://serverless.zone/iot-with-the-serverless-framework-e228fae87be
 If I am to use MQTT, we need to use X.509 certificates. The device gateway requires use of TLS 1.2.
 - IoT rule actions are used to invoke Lambda or DynamoDB. Uses DeviceId and timestamp as keys for the table.
