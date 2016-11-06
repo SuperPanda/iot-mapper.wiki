@@ -91,6 +91,9 @@ https://github.com/allenhwkim/angularjs-google-maps
 
 
 # Resources (move to wiki and review how much was used)
+[0] https://blog.yadutaf.fr/2012/10/07/common-dynamodb-questionsmisconceptionsrecipes/
+Some DynamoDB recipes
+
 [1] https://serverless.zone/iot-with-the-serverless-framework-e228fae87be
 If I am to use MQTT, we need to use X.509 certificates. The device gateway requires use of TLS 1.2.
 - IoT rule actions are used to invoke Lambda or DynamoDB. Uses DeviceId and timestamp as keys for the table.
