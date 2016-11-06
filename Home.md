@@ -28,20 +28,22 @@
 # Tutorials
 ## AWS CloudFormation Master Class
 [![AWS CloudFormation Master Class](https://img.youtube.com/vi/6R44BADNJA8/0.jpg)](https://www.youtube.com/watch?v=6R44BADNJA8)
+This tutorial was very useful to understand the different elements of CloudFormation; from being able to pass parameters, to using JSON-styled functions.
 
 ## AWS re:Invent 2015 - Amazon DynamoDB Deep Dive 
 [![AWS re:Invent 2015 - Amazon DynamoDB Deep Dive](https://img.youtube.com/vi/ggDIat_FZtA/0.jpg)](https://www.youtube.com/watch?v=ggDIat_FZtA)
 
 ## Rameez Loladia, 3 August 2016, Just-in-Time Registration of Device Certificates on AWS IoT
 https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificates-on-aws-iot/
-It should be noted that while this tutorial was followed closely, a great deal of effort was made to implement the tutorial as a CloudFormation template (the tutorial assumes use of AWS console and cli, which were not used). Furthermore, instead of adding inline policies in the lambda function, CloudFormation policies are attached to certificates. 
+It should be noted that while this tutorial was followed closely to implement Just-in-time registration, a great deal of effort was made to implement the tutorial as a CloudFormation template (the tutorial assumes use of AWS console and cli, which were not used). Furthermore, instead of adding inline policies in the lambda function, CloudFormation policies are attached to certificates. While following the guide, more time was spent in the CloudFormation developer documentation.
 
 # RTFM Resources
-## IoT Rules
-### IoT SQL
-### IoT Actions
-## CloudFormation
+## AWS IoT
+[IoT Developer Guide](http://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html)
+IoT SQL is performed on MQTT topics, see [IoT SQL Developer Guide](http://docs.aws.amazon.com/iot/latest/developerguide/iot-sql-reference.html).
 
+## CloudFormation
+When editing the CloudFormation template, whether in the CloudFormation designer view in the management console or via a text editor, check [AWS CloudFormation's Template Reference Guide](http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html)
 
 # Acknowledgements
 Derived code from:
