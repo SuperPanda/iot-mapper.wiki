@@ -34,6 +34,7 @@
 
 ## Rameez Loladia, 3 August 2016, Just-in-Time Registration of Device Certificates on AWS IoT
 https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificates-on-aws-iot/
+It should be noted that while this tutorial was followed closely, a great deal of effort was made to implement the tutorial as a CloudFormation template (the tutorial assumes use of AWS console and cli, which were not used). Furthermore, instead of adding inline policies in the lambda function, CloudFormation policies are attached to certificates. 
 
 # RTFM Resources
 ## IoT Rules
