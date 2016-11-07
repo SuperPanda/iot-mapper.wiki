@@ -1,5 +1,36 @@
 # The types of MQTT Feeds
 ## Useful resources
+### Design Considerations
+```
+Shadow: {
+
+    Coordinates: {
+        Lat: _____,
+        Lng: _____
+    },
+    Payload: {
+       SensorOrState1: ______,
+       SensorOrState2: ______,
+       SensorOrState3: _______
+    },
+    _Metadata: {
+       SensorOrState1: {
+          Label: "Temperature (K)",
+          Description: "The internal operating temperature".
+      },
+      ...
+    }
+}
+```
+_Metadata is used so devices can be generic to the IoT platform, while allow a diverse range of uses.
+
+When device first turns on, it should attempt to reload state $aws/things/.../get
+When updating Coordinates outside of device, use $aws/things/MyThing-<ID>/update using desired property instead of reported. This will generate $aws/things/MyThing-<ID>/update/delta, which needs to be subscribed to by the device. Upon updating internal state, return the reported state.
+
+### Another feature people may be interested in implementing is Last Will and Testimony
+http://www.hivemq.com/blog/mqtt-essentials-part-9-last-will-and-testament
+It allows people to know if there is ungraceful disconnection
+
 ### This section is basically a verbatim copy of the most useful content in following link
 http://docs.aws.amazon.com/iot/latest/developerguide/thing-shadow-data-flow.html
 1. Set shadow using: $aws/things/myLightbulb/shadow/update
