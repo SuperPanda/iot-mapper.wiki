@@ -29,7 +29,8 @@ When updating Coordinates outside of device, use $aws/things/MyThing-<ID>/update
 
 ### Another feature people may be interested in implementing is Last Will and Testimony
 http://www.hivemq.com/blog/mqtt-essentials-part-9-last-will-and-testament
-It allows people to know if there is ungraceful disconnection
+It allows people to know if there is ungraceful disconnection. This could be useful for disabling throttle of car attached to a raspberri pi on reconnect. Subscribe to the disconnect (what is it?)...
+Car simulator...
 
 ### This section is basically a verbatim copy of the most useful content in following link
 http://docs.aws.amazon.com/iot/latest/developerguide/thing-shadow-data-flow.html
