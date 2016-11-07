@@ -9,6 +9,9 @@ If you wish to make modifications or run... blah blah...
 - jp: used to read output of aws commands in helper scripts [jp installation instructions](https://stedolan.github.io/jq/download/)
 
 ## Front-end
+In the directory [iot-map-frontend](https://github.com/SuperPanda/iot-mapper/iot-map-frontend/)
+Upload to S3 bucket scripts have been temporarily provided
+Deprecated
 Need to sync front-end app folder once CloudFormation stack is installed.
 Helper scripts have been provided to inject your Maps API key and upload to the S3 bucket. [More... Add link to Front-End deployment readme](http://)
 
