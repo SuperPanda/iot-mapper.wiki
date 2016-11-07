@@ -2,6 +2,13 @@ Todo: Add instructions for key steps in READMEs through the project and link to 
 AWS IoT, DynamoDB, CloudWatch, Lambda, S3
 
 # Design
+## Flexible
+Both geograpical and non-geographical tracking (Rectangle with arbitrary dimensions)
+http://leafletjs.com/examples/crs-simple/crs-simple.html
+http://angular-ui.github.io/ui-leaflet/examples/0000-viewer.html#/layers/wms-with-different-projection-example
+Could even implement device controllers in the map overlay
+Could control SCADA system with GUI
+Supports heatmaps
 ## Simple to deploy
 - non-functional
 - explain why CloudFormation is good for this
