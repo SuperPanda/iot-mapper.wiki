@@ -4,13 +4,17 @@ AWS IoT, DynamoDB, CloudWatch, Lambda, S3
 # Design
 ## Goal
 Build a framework to aid in experiments involving IoT devices.
-### Just in time registration
-The goal is to be able to automatically register a device when it presents a certificate that was signed by a trusted authority. This allows for devices to be provisioned offline, and will automatically register the device when it first attempts to connect. 
-### IoT tracking
 ### Framework for IoT maps that interact with devices
 ### Simple deployment
 ...
+### Extendable
+By providing utility scripts, documenting the design and providing links to material so others can learn how to modify relevant sections, will allow the IoT map framework to be extended by others to use other services. 
+The CloudFormation template can be uploaded to AWS CloudFormation designer, and a GUI can be used to modify the framework and connect it to other services or even stacks. This allows the possibility of using the stack for machine learning and analytic tasks, controlling IoT devices as a swarm or visualisations of experiments involve positions.
 ## Functional Requirements
+### Just in time registration
+The goal is to be able to automatically register a device when it presents a certificate that was signed by a trusted authority. This allows for devices to be provisioned offline, and will automatically register the device when it first attempts to connect. 
+### IoT tracking
+### Data Agnostic IoT telemetry
 ## Non-Functional Requirements
 ### Cost
 ### Flexible Use Case
