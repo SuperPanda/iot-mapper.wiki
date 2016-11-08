@@ -13,8 +13,10 @@ The CloudFormation template can be uploaded to AWS CloudFormation designer, and 
 ## Functional Requirements
 ### Just in time registration
 The goal is to be able to automatically register a device when it presents a certificate that was signed by a trusted authority. This allows for devices to be provisioned offline, and will automatically register the device when it first attempts to connect. 
+### Persistent registration
 ### IoT tracking
-### Data Agnostic IoT telemetry
+### Device and Data Agnostic IoT telemetry
+It should not matter what data is being stored, so the telemetry messages need to embed the metadata. The devices can be real or simulated, as long as it is linked to a device certificate.
 ## Non-Functional Requirements
 ### Cost
 ### Flexible Use Case
