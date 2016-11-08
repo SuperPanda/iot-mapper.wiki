@@ -39,7 +39,7 @@ Supports heatmaps
 -- When devices connect for the first time, they are given an identity (for IoT shadow) and policies on what actions are permissible are attached
 -- Extensible - scripts and helpers have been developed to aid in the AWS development process, to automatic packaging of scripts, device simulation tools (create and remove devices) to aid in bootstrap development - lots of tools.
 ## Proof of implementation
-We have created a nodeJS device, which simulates sensor data and movement; with the ability to switch between ```ROAM_AND_SENSE```, ```ROAM_ONLY```, ```SENSE_ONLY```, ```IDLE``` (hopefully) from the map page. We used the aws-iot-sdk nodejs library, as it can be used on smaller devices, like beagle bone or Raspberri PIs, so the code can easily be port by copying and pasting the folder. 
+We have created a nodeJS device, which simulates sensor data and movement; with the ability to switch between ```ROAM_AND_SENSE```, ```ROAM_ONLY```, ```SENSE_ONLY```, ```IDLE``` (hopefully) from the map page. We used the aws-iot-sdk nodejs library, as it can be used on smaller devices, like beagle bone or Raspberri PIs, so the code can easily be port by copying and pasting the folder. The map in the following simulation screenshot has a red X near the ivory coast, marking the position it is currently at. This is used to cross reference with the IoT tracking map.
 ![Screenshot of device simulator](https://github.com/SuperPanda/iot-mapper/blob/master/diagrams/device-simulator.png?raw=true)
 ## Payload Schema Design
 We generate a schema that embeds metadata in the JSON, so a wide range of data can be server the IoT platform. An example of the meta data schema that allows us to store operating states which can be used to generate UI controls:
