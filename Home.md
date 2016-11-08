@@ -2,7 +2,21 @@ Todo: Add instructions for key steps in READMEs through the project and link to 
 AWS IoT, DynamoDB, CloudWatch, Lambda, S3
 
 # Design
-## Flexible
+## Goal
+Build a framework to aid in experiments involving IoT devices.
+### Just in time registration
+The goal is to be able to automatically register a device when it presents a certificate that was signed by a trusted authority. This allows for devices to be provisioned offline, and will automatically register the device when it first attempts to connect. 
+### IoT tracking
+### Framework for IoT maps that interact with devices
+### Simple deployment
+...
+## Functional Requirements
+## Non-Functional Requirements
+### Cost
+### Flexible Use Case
+## Other usages
+Some alternative uses include using as an interface replaying IoT sensor data
+...
 Both geograpical and non-geographical tracking (Rectangle with arbitrary dimensions)
 http://leafletjs.com/examples/crs-simple/crs-simple.html
 http://angular-ui.github.io/ui-leaflet/examples/0000-viewer.html#/layers/wms-with-different-projection-example
