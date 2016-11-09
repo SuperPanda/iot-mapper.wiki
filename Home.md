@@ -1,6 +1,8 @@
 Todo: Add instructions for key steps in READMEs through the project and link to them
 AWS IoT, DynamoDB, CloudWatch, Lambda, S3
 
+IMPORTANT: This device provisioning system requires support for TLSv1.2.
+
 # Design
 ## Goal
 Build a framework to aid in experiments involving IoT devices.
@@ -99,6 +101,26 @@ We generate a schema that embeds metadata in the JSON, so a wide range of data c
 # Use Cases
 - Tracking Items
 - Analytics/Simulation
+
+# Guides
+## Installation
+Need AWS account
+Need to create an IAM user with the appropriate role, just select administrator role.
+Now install AWS CLI
+Following the AWS CLI installation guied, use your IAM user's Access Id and Secret Access Code when configure AWS CLI; ensure to set us-east-1 as the region.
+Now we need to upload the lambda functions to an S3 bucket. Scripts have been provided that create the zip files for each lambda function and uploads to S3. Provided scripts list your buckets and allow you to select, or if a argument is passed to the script, it will change the bucket. The scripts for Lambda function maintainence use the last bucket by default. See the Lambda Function README for more information.
+Upload CloudFormation template in AWS management console and set the Lambda functions bucket parameter to the one that was set earlier.
+Now generate the CA certificate as per the CA certificate README, and upload the CA certificate (by clicking on CA certificate, not certificate in the IoT dashboard).
+Now the front end needs to be uploaded. At the moment you need a Google Maps API key, so run the ```insert-google-api-key.sh <GOOGLE_MAPS_API_KEY>``` Alternatively, just edit the index.html file and replace the place holder between pointed brackets in the URL for the maps javascript file.
+If you want to run the device simulator, generate the keys in the certificate generator (device provisioner is used instead when creating other devices).
+To provision devices, use the generate device offline script. This will create a folder with the provided name of the device, containing a keystore folder with all the certificates and keys needed to connect to the AWS IoT.
+## READMEs
+- [CloudFormation README](http://) - Broken link, create file... Add instructions on how to upload, dependencies, how to access edit and how to deal with problems of resources needing different names (and how utility scripts have been provided throughout the project the reduce complications)
+- [The CA certificate generator README](https://github.com/SuperPanda/iot-mapper/blob/master/certificate-generator/CA-generation/README.md) - Used to generate the certificate that will sign all others
+- [Device certificate generator README](https://github.com/SuperPanda/iot-mapper/blob/master/certificate-generator/device-certificate-generation/README.md) - The guide to generating the device certificates, though it might be easier to use the device provisioner instead.
+- [Device provisioner README](https://github.com/SuperPanda/iot-mapper/tree/master/device-provisioner/README.md)
+- [Lambda functions README](https://github.com/SuperPanda/iot-mapper/tree/master/lambda-functions/README.md)
+- [Map Front-end README](https://github.com/SuperPanda/iot-mapper/blob/master/iot-map-frontend/README.md)
 
 # Tutorials
 ## AWS CloudFormation Master Class
