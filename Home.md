@@ -7,9 +7,11 @@ For those who want to deploy an hardware
 Using http://docs.aws.amazon.com/iot/latest/developerguide/protocols.html as a guide, I implemented the required authentication method as a service in AngularJS.
 
 Set up Travis CI - commit to dev, it attempts to merge with staging where it runs all the tests (checks if all is good on the cloud), if pass then push to build, if fail then the revert commit on staging. I think that is the idea behind continuous integration
+http://www.ng-newsletter.com/posts/aws-js-sdk.html
 
 IMPORTANT: This device provisioning system requires support for TLSv1.2.
 ## Next major steps
+0. Remove dependence on S3 buckets for lambda and use versioning scripts to upload zips
 1. Last Will Testament support for knowing when devices have been disconnected ungracefully and can store the location.
 2. Add a DynamoDB (or another DB, I don't really like DynamoDB, probably because we haven't really spent much time together), that maps client Ids to thing names, so that when devices connect using the topic 'whoami', a lambda function can return the information to '/yourname/${clientId}'
 3. Update permissions and refactor the Cloud Formation template so that policies, roles and other JSON files can be stored under there own folder, so that when they are changed, an automated build process would know which files need versioning, so that there aren't collisions
