@@ -7,8 +7,9 @@ For those who want to deploy an hardware
 Using http://docs.aws.amazon.com/iot/latest/developerguide/protocols.html as a guide, I implemented the required authentication method as a service in AngularJS.
 
 Set up Travis CI - commit to dev, it attempts to merge with staging where it runs all the tests (checks if all is good on the cloud), if pass then push to build, if fail then the revert commit on staging. I think that is the idea behind continuous integration
-http://www.ng-newsletter.com/posts/aws-js-sdk.html
+http://www.ng-newsletter.com/posts/aws-js-sdk.html followed
 
+http://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html
 set s3 with url, name bucket after url; used cloudflare to manage dns to connect using Google+ API for cloud based identity management
 
 IMPORTANT: This device provisioning system requires support for TLSv1.2.
