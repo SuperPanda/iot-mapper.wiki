@@ -4,6 +4,8 @@ AWS IoT, DynamoDB, CloudWatch, Lambda, S3
 For those who want to deploy an hardware
 - http://sudomakesense.blogspot.com.au/2015/10/docker-on-beaglebone-black.html
 
+Set up Travis CI - commit to dev, it attempts to merge with staging where it runs all the tests (checks if all is good on the cloud), if pass then push to build, if fail then the revert commit on staging. I think that is the idea behind continuous integration
+
 IMPORTANT: This device provisioning system requires support for TLSv1.2.
 ## Next major steps
 1. Last Will Testament support for knowing when devices have been disconnected ungracefully and can store the location.
