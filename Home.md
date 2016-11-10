@@ -17,6 +17,7 @@ Convert build utilities and scripts so that Continuous Integration can be used
 -- Create ways to use certificates on existing devices
 -- Creating a simulation framework
 -- Be able to provide a design template of a system (like a processing plant with SCADA control systems), then easily create a User Interface to each of the control systems for reading and interacting with, by creating a software development kit that simplifies integration
+-- much more
 
 ## Security Design Considerations
 - All cloud services are provided a role which attached policies to restrict allowed actions to the absolute minimal.
