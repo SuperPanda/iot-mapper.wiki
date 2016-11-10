@@ -6,6 +6,9 @@ For those who want to deploy an hardware
 
 IMPORTANT: This device provisioning system requires support for TLSv1.2.
 
+## Security Design Considerations
+- All cloud services are provided a role which attached policies to restrict allowed actions to the absolute minimal.
+- Devices are automattically registered, and have a policy attached to their device certificates, depending on the CA certificate that generated them. The policy, registration of devices in the IoT registry occur when attempting to connect for the first time; which uses an IoT rule to redirect the inbound connection attempt (which only works if device certificate is pre-approved in the form of a CA certificate being uploaded, and having auto-registration enbabled) to call  lambda function. The bootstrapping uses a hard coded name 'Trusted_Thing_Policy' to attach the policy to the device, generate the IoT Thing instance and name.
 Currently known security issue or concerns
 - The policy for trusted devices means that devices can affect modify other devices in the Amazon Cloud
 - This is due to allowing all the permissions, in the trusted IOT policy, as a part of corner cutting to meet a deadline
