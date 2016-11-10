@@ -19,7 +19,8 @@ Convert build utilities and scripts so that Continuous Integration can be used
 -- Mobile system
 -- Properly developed JS library for building embedded devices that interface with this system
 -- Exploring possibilities of creating collective intelligence systems simulations
--- Create ways to use certificates on existing devices
+-- Add ways to deploy certificates more easily on existing devices
+--- use a phone app to scan a bar code when provision (the phone sends to cloud), when certificate is installed, so in the future, you scan the bar code and control the internals of the system, or automatically deploy changes to the code. I.e. when developing an IoT prototype, compilinng can be trigger by using a phone up to scan the bar code...
 -- Creating a simulation framework
 -- Be able to provide a design template of a system (like a processing plant with SCADA control systems), then easily create a User Interface to each of the control systems for reading and interacting with, by creating a software development kit that simplifies integration
 -- much more
