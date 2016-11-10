@@ -12,6 +12,8 @@ http://www.ng-newsletter.com/posts/aws-js-sdk.html followed
 http://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html
 set s3 with url, name bucket after url; used cloudflare to manage dns to connect using Google+ API for cloud based identity management
 
+ensure that the bucket has a policy. To map CNAME i used cludflare, bucket names need to match url
+
 IMPORTANT: This device provisioning system requires support for TLSv1.2.
 ## Next major steps
 0. Remove dependence on S3 buckets for lambda and use versioning scripts to upload zips
