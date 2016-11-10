@@ -1,6 +1,9 @@
 Todo: Add instructions for key steps in READMEs through the project and link to them
 AWS IoT, DynamoDB, CloudWatch, Lambda, S3
 
+https://console.aws.amazon.com/console/home?region=us-east-1
+https://console.cloud.google.com
+
 For those who want to deploy an hardware
 - http://sudomakesense.blogspot.com.au/2015/10/docker-on-beaglebone-black.html
 
