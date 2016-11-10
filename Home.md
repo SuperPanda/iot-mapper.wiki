@@ -6,6 +6,18 @@ For those who want to deploy an hardware
 
 IMPORTANT: This device provisioning system requires support for TLSv1.2.
 
+## Future work
+Creating authenticated API to allow for generating device certificates on the cloud.
+Convert build utilities and scripts so that Continuous Integration can be used
+-- this includes doing name switching when uploading new cloud formations / or preferrably using version systems
+-- automatic versioning when build is successful
+-- Mobile system
+-- Properly developed JS library for building embedded devices that interface with this system
+-- Exploring possibilities of creating collective intelligence systems simulations
+-- Create ways to use certificates on existing devices
+-- Creating a simulation framework
+-- Be able to provide a design template of a system (like a processing plant with SCADA control systems), then easily create a User Interface to each of the control systems for reading and interacting with, by creating a software development kit that simplifies integration
+
 ## Security Design Considerations
 - All cloud services are provided a role which attached policies to restrict allowed actions to the absolute minimal.
 - Devices are automattically registered, and have a policy attached to their device certificates, depending on the CA certificate that generated them. The policy, registration of devices in the IoT registry occur when attempting to connect for the first time; which uses an IoT rule to redirect the inbound connection attempt (which only works if device certificate is pre-approved in the form of a CA certificate being uploaded, and having auto-registration enbabled) to call  lambda function. The bootstrapping uses a hard coded name 'Trusted_Thing_Policy' to attach the policy to the device, generate the IoT Thing instance and name.
