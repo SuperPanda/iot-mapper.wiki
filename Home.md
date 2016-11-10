@@ -5,7 +5,12 @@ For those who want to deploy an hardware
 - http://sudomakesense.blogspot.com.au/2015/10/docker-on-beaglebone-black.html
 
 IMPORTANT: This device provisioning system requires support for TLSv1.2.
-
+## Next major steps
+1. Last Will Testament support for knowing when devices have been disconnected ungracefully and can store the location.
+2. Add a DynamoDB (or another DB, I don't really like DynamoDB, probably because we haven't really spent much time together), that maps client Ids to thing names, so that when devices connect using the topic 'whoami', a lambda function can return the information to '/yourname/${clientId}'
+3. Update permissions and refactor the Cloud Formation template so that policies, roles and other JSON files can be stored under there own folder, so that when they are changed, an automated build process would know which files need versioning, so that there aren't collisions
+4. ????
+5. Build a system of topic rules that can emulate different networking protocols or ways of communication
 ## Future work
 Creating authenticated API to allow for generating device certificates on the cloud.
 Convert build utilities and scripts so that Continuous Integration can be used
