@@ -6,6 +6,10 @@ For those who want to deploy an hardware
 
 IMPORTANT: This device provisioning system requires support for TLSv1.2.
 
+Currently known security issue or concerns
+- The policy for trusted devices means that devices can affect modify other devices in the Amazon Cloud
+- This is due to allowing all the permissions, in the trusted IOT policy, as a part of corner cutting to meet a deadline
+
 # Design
 ## Goal
 Build a framework to aid in experiments involving IoT devices.
