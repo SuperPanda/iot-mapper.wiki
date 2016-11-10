@@ -11,15 +11,19 @@ Build a framework to aid in experiments involving IoT devices.
 ...
 ### Ready to deploy code 
 We have built a device that runs on linux and is ready to be copied onto a device and run.
-It provides a User interface, follows design principles that make it easy to develop systems involving the web; from generating data structures to take advantage of the limited capacity, to providing a schema to use for MQTT protocols that maintain capability information, ... and ...
+It provides a User interface, follows design principles that make it easy to develop systems involving the web; from generating data structures to take advantage of the limited capacity of the system; such Cyclic rolling lists to support moving averages, with design notes on implementation and performance of different operations...
+ to providing a schema to use for MQTT protocols that maintain capability information and metadata (such as the last timestamp
+the design decouples sensing, actuation, communication, and UX in a way that allows the ability to switch out features. 
+
 
 ### Extendable
 By providing utility scripts, documenting the design and providing links to material so others can learn how to modify relevant sections, will allow the IoT map framework to be extended by others to use other services. 
-The CloudFormation template can be uploaded to AWS CloudFormation designer, and a GUI can be used to modify the framework and connect it to other services or even stacks. This allows the possibility of using the stack for machine learning and analytic tasks, controlling IoT devices as a swarm or visualisations of experiments involve positions.
+The CloudFormation template can be uploaded to AWS CloudFormation designer, and a GUI can be used to modify the framework and connect it to other services or even stacks. This allows the possibility of using the stack for machine learning and analytic tasks, controlling IoT devices as a swarm or visualisations of experiments involve positions. Further work would convert all the tasks to be managed by a nodeJS application; to provide better cross system support.
 ## Functional Requirements
 ### Just in time registration
 The goal is to be able to automatically register a device when it presents a certificate that was signed by a trusted authority. This allows for devices to be provisioned offline, and will automatically register the device when it first attempts to connect. 
 ### Persistent registration
+One of the benefits of using certificates in enrolment is that redeploying a stack, or creating a new stack, all the devices will be able to be registered (they can be de-registered, and policies and roles......
 ### IoT tracking
 ### Device and Data Agnostic IoT telemetry
 It should not matter what data is being stored, so the telemetry messages need to embed the metadata. The devices can be real or simulated, as long as it is linked to a device certificate.
