@@ -9,6 +9,10 @@ Build a framework to aid in experiments involving IoT devices.
 ### Framework for IoT maps that interact with devices
 ### Simple deployment
 ...
+### Ready to deploy code 
+We have built a device that runs on linux and is ready to be copied onto a device and run.
+It provides a User interface, follows design principles that make it easy to develop systems involving the web; from generating data structures to take advantage of the limited capacity, to providing a schema to use for MQTT protocols that maintain capability information, ... and ...
+
 ### Extendable
 By providing utility scripts, documenting the design and providing links to material so others can learn how to modify relevant sections, will allow the IoT map framework to be extended by others to use other services. 
 The CloudFormation template can be uploaded to AWS CloudFormation designer, and a GUI can be used to modify the framework and connect it to other services or even stacks. This allows the possibility of using the stack for machine learning and analytic tasks, controlling IoT devices as a swarm or visualisations of experiments involve positions.
