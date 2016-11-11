@@ -1,24 +1,28 @@
+IMPORTANT: This device provisioning system requires support for TLSv1.2.
+
+
+
 Todo: Add instructions for key steps in READMEs through the project and link to them
 AWS IoT, DynamoDB, CloudWatch, Lambda, S3
 
 https://console.aws.amazon.com/console/home?region=us-east-1
 https://console.cloud.google.com
 
-For those who want to deploy an hardware
-- http://sudomakesense.blogspot.com.au/2015/10/docker-on-beaglebone-black.html
+For those who want to deploy an hardware http://sudomakesense.blogspot.com.au/2015/10/docker-on-beaglebone-black.html
 
 Using http://docs.aws.amazon.com/iot/latest/developerguide/protocols.html as a guide, I implemented the required authentication method as a service in AngularJS.
 
-Set up Travis CI - commit to dev, it attempts to merge with staging where it runs all the tests (checks if all is good on the cloud), if pass then push to build, if fail then the revert commit on staging. I think that is the idea behind continuous integration
-http://www.ng-newsletter.com/posts/aws-js-sdk.html followed
--- very closely -- remember to note how it involved exchanging ids to build 3rd party trust relationships
+
+Followed http://www.ng-newsletter.com/posts/aws-js-sdk.html followed in attempt to merge the services of different cloud providers into a single page application. Involved exchanging  client IDs and API keys to establish 3rd party trust relationship.
+
 http://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html
 set s3 with url, name bucket after url; used cloudflare to manage dns to connect using Google+ API for cloud based identity management
 
-ensure that the bucket has a policy. To map CNAME i used cludflare, bucket names need to match url
+Used the CloudFlare DNS service to setup a CNAME to refer to an S3 bucket which was hosting the Single Page Application (SPA). Something to note is that this is only possible if the bucket name matches the host name, for instance, I used a CNAME alias for iot.pandasportal.net to the S3 bucket, which was named iot.pandasportal.net.
 
-IMPORTANT: This device provisioning system requires support for TLSv1.2.
+
 ## Next major steps
+Set up Travis CI - commit to dev, it attempts to merge with staging where it runs all the tests (checks if all is good on the cloud), if pass then push to build, if fail then the revert commit on staging. I think that is the idea behind continuous integration
 0. Remove dependence on S3 buckets for lambda and use versioning scripts to upload zips
 1. Last Will Testament support for knowing when devices have been disconnected ungracefully and can store the location.
 2. Add a DynamoDB (or another DB, I don't really like DynamoDB, probably because we haven't really spent much time together), that maps client Ids to thing names, so that when devices connect using the topic 'whoami', a lambda function can return the information to '/yourname/${clientId}'
@@ -271,60 +275,3 @@ https://gist.github.com/johncmckim/5d149fb2416f38957c2d0e30f56c6aba
 
 ## Implementation plan
 (Based on [1])
-
-StaticThing:
-  Type: AWS::IoT::Thing
-  Properties:
-    AttributePayload:
-      Attributes:
-        SensorType: someAttribute
-        LocationSrc: manual
- 
-DynamicThing:
-  Type: AWS::IoT::Thing
-  Properties:
-    AttributePayload:
-      Attributes:
-        LocationSrc: auto
-
-StaticThingPolicy:
-  Properties:
-    PolicyDocument:
-      Version: "2016-10-31"
-      Statement
-       - Effect: Allow
-       Action: ["iot:Connect"]
-       Resource: ["${{custom.staticThingClientResource}}"]
-       - Effect: "Allow"
-       Action: ["iot:Publish"]
-       Resource: ["${{custom.staticThingMeasurementTopicResource}}"]
-
-
-DynamicThingPolicy:
-  Properties:
-    PolicyDocument:
-      Version: "2016-10-31"
-      Statement
-       - Effect: Allow
-       Action: ["iot:Connect"]
-       Resource: ["${{custom.dynamicThingClientResource}}"]
-       - Effect: "Allow"
-       Action: ["iot:Publish"]
-       Resource: ["${{custom.dynamicThingLocationTopicResource}}"]
-
-SensorPolicyPrincipalAttachmentCert:
-  Type: AWS::IoT::PolicyPrincipalAttachment
-  Properties:
-    ... etc
-
-
-(based on [3]) - not used
-serverless.yml
-functions:
-  getThing:
-    name:getThing
-    handler: things.get
-    event:
-      - http:
-        path: things
-        method: get
