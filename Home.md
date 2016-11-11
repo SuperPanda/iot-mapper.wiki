@@ -11,7 +11,7 @@ Using http://docs.aws.amazon.com/iot/latest/developerguide/protocols.html as a g
 
 Set up Travis CI - commit to dev, it attempts to merge with staging where it runs all the tests (checks if all is good on the cloud), if pass then push to build, if fail then the revert commit on staging. I think that is the idea behind continuous integration
 http://www.ng-newsletter.com/posts/aws-js-sdk.html followed
-
+-- very closely -- remember to note how it involved exchanging ids to build 3rd party trust relationships
 http://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html
 set s3 with url, name bucket after url; used cloudflare to manage dns to connect using Google+ API for cloud based identity management
 
