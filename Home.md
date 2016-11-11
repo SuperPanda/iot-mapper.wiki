@@ -1,6 +1,7 @@
 IMPORTANT: This device provisioning system requires support for TLSv1.2.
 
-
+## BIGGEST HELP
+https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificates-on-aws-iot/
 
 Todo: Add instructions for key steps in READMEs through the project and link to them
 AWS IoT, DynamoDB, CloudWatch, Lambda, S3
@@ -264,14 +265,9 @@ Abstracted serverless microservice architecture. Serverless service is deployed 
 [4] http://docs.aws.amazon.com/iot/latest/developerguide/iot-rule-actions.html
 AWS IoT Result Actions - what to do when an IoT rule is triggered
 
-[5] http://docs.aws.amazon.com/cloudsearch/latest/developerguide/searching-locations.html
-Searching and Ranking Results by Geographic Location in Amazon CloudSearch
 
-## BIGGEST HELP
-https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificates-on-aws-iot/
 
 ## Code snippets used from:
 https://gist.github.com/johncmckim/5d149fb2416f38957c2d0e30f56c6aba
 
-## Implementation plan
-(Based on [1])
+
