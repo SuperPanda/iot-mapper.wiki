@@ -1,7 +1,46 @@
 IMPORTANT: This device provisioning system requires support for TLSv1.2.
 It costs $5 USD every million messages. 
 
+# Design
+## Goal
+Build a framework to aid in experiments involving IoT devices. The project aims to simplify device provisioning to a single script, by deploying an cloud-ready IoT implementation, that can be used on microcontrollers and embedded computers that support X509 encryption. The devices will auto-register when connecting to the cloud allowing secure machine to machine (M2M) and remote administration. From the perspective of an admin, it is a matter of running the script and putting the files on the devices, and it should be cloud-ready. From the perspective of a user, just turning on the device automatically connect the device to the infrastructure.
+### Framework for IoT maps that interact with devices
+A map has been created that will use websockets to connect to the underlying model, allowing for manipulation of device states (ie. remote control).
+### Secure in mind
+The policies and rules are bootstrapped in the cloud when a device registers. This allows for the modification of permissions after the creation or registration of devices.
+### Simplify Device Provisioning
+#### Certificate Generator
+##### Root CA Certificate Generator
+##### Device Certificate Generator
+#### Device Implementation
+#### Device Provisioner
+#### IoT Tracker Map Web Interface
+### Ready to deploy code 
+We have built a device that runs on linux and is ready to be copied onto a device and run.
+It provides a User interface, follows design principles that make it easy to develop systems involving the web; from generating data structures to take advantage of the limited capacity of the system; such Cyclic rolling lists to support moving averages, with design notes on implementation and performance of different operations...
+ to providing a schema to use for MQTT protocols that maintain capability information and metadata (such as the last timestamp
+the design decouples sensing, actuation, communication, and UX in a way that allows the ability to switch out features. 
 
+
+### Extendable
+By providing utility scripts, documenting the design and providing links to material so others can learn how to modify relevant sections, will allow the IoT map framework to be extended by others to use other services. 
+The CloudFormation template can be uploaded to AWS CloudFormation designer, and a GUI can be used to modify the framework and connect it to other services or even stacks. This allows the possibility of using the stack for machine learning and analytic tasks, controlling IoT devices as a swarm or visualisations of experiments involve positions. Further work would convert all the tasks to be managed by a nodeJS application; to provide better cross system support.
+## Functional Requirements
+### Just in time registration
+The goal is to be able to automatically register a device when it presents a certificate that was signed by a trusted authority. This allows for devices to be provisioned offline, and will automatically register the device when it first attempts to connect. 
+### Persistent registration
+One of the benefits of using certificates in enrolment is that redeploying a stack, or creating a new stack, all the devices will be able to be registered (they can be de-registered, and policies and roles modified)
+### Machine to machine communication
+Machines need to be able to communicate with other machines
+### IoT tracking
+### Device and Data Agnostic IoT telemetry
+It should not matter what data is being stored, so the telemetry messages need to embed the metadata. The devices can be real or simulated, as long as it is linked to a device certificate.
+## Non-Functional Requirements
+### Cost
+The use of serverless technologies enables cost to be dependent on usage so that when experiments are not being conducted, costs are not being incurred.
+### Flexible Use Case
+## Other usages
+Some alternative uses include using as an interface replaying IoT sensor data, mapping movement of traffic or vehicles, the intercepting of telemetry in industrial electronics and integrating all the data for digestion, remote control of devices.
 
 ## BIGGEST HELP
 https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificates-on-aws-iot/
@@ -24,14 +63,12 @@ set s3 with url, name bucket after url; used cloudflare to manage dns to connect
 
 Used the CloudFlare DNS service to setup a CNAME to refer to an S3 bucket which was hosting the Single Page Application (SPA). Something to note is that this is only possible if the bucket name matches the host name, for instance, I used a CNAME alias for iot.pandasportal.net to the S3 bucket, which was named iot.pandasportal.net.
 
-
-## Next major steps
+# Next major steps
 Set up Travis CI - commit to dev, it attempts to merge with staging where it runs all the tests (checks if all is good on the cloud), if pass then push to build, if fail then the revert commit on staging. I think that is the idea behind continuous integration
-0. Remove dependence on S3 buckets for lambda and use versioning scripts to upload zips
-1. Last Will Testament support for knowing when devices have been disconnected ungracefully and can store the location.
-2. Add a DynamoDB (or another DB, I don't really like DynamoDB, probably because we haven't really spent much time together), that maps client Ids to thing names, so that when devices connect using the topic 'whoami', a lambda function can return the information to '/yourname/${clientId}'
-3. Update permissions and refactor the Cloud Formation template so that policies, roles and other JSON files can be stored under there own folder, so that when they are changed, an automated build process would know which files need versioning, so that there aren't collisions
-4. ????
+1. Remove dependence on S3 buckets for lambda and use versioning scripts to upload zips (despite only costing 1c so far)
+2. Last Will Testament support for knowing when devices have been disconnected ungracefully and can store the location.
+3. Add a DynamoDB (or another DB, I don't really like DynamoDB, probably because we haven't really spent much time together), that maps client Ids to thing names, so that when devices connect using the topic 'whoami', a lambda function can return the information to '/yourname/${clientId}'
+4. Update permissions and refactor the Cloud Formation template so that policies, roles and other JSON files can be stored under there own folder, so that when they are changed, an automated build process would know which files need versioning, so that there aren't collisions
 5. Build a system of topic rules that can emulate different networking protocols or ways of communication
 ## Future work
 Creating authenticated API to allow for generating device certificates on the cloud.
@@ -54,36 +91,7 @@ Currently known security issue or concerns
 - The policy for trusted devices means that devices can affect modify other devices in the Amazon Cloud
 - This is due to allowing all the permissions, in the trusted IOT policy, as a part of corner cutting to meet a deadline
 -- Simple fix ARN + "/${iot:ClientId}" to resource field
-# Design
-## Goal
-Build a framework to aid in experiments involving IoT devices.
-### Framework for IoT maps that interact with devices
-### Simple deployment
-...
-### Ready to deploy code 
-We have built a device that runs on linux and is ready to be copied onto a device and run.
-It provides a User interface, follows design principles that make it easy to develop systems involving the web; from generating data structures to take advantage of the limited capacity of the system; such Cyclic rolling lists to support moving averages, with design notes on implementation and performance of different operations...
- to providing a schema to use for MQTT protocols that maintain capability information and metadata (such as the last timestamp
-the design decouples sensing, actuation, communication, and UX in a way that allows the ability to switch out features. 
 
-
-### Extendable
-By providing utility scripts, documenting the design and providing links to material so others can learn how to modify relevant sections, will allow the IoT map framework to be extended by others to use other services. 
-The CloudFormation template can be uploaded to AWS CloudFormation designer, and a GUI can be used to modify the framework and connect it to other services or even stacks. This allows the possibility of using the stack for machine learning and analytic tasks, controlling IoT devices as a swarm or visualisations of experiments involve positions. Further work would convert all the tasks to be managed by a nodeJS application; to provide better cross system support.
-## Functional Requirements
-### Just in time registration
-The goal is to be able to automatically register a device when it presents a certificate that was signed by a trusted authority. This allows for devices to be provisioned offline, and will automatically register the device when it first attempts to connect. 
-### Persistent registration
-One of the benefits of using certificates in enrolment is that redeploying a stack, or creating a new stack, all the devices will be able to be registered (they can be de-registered, and policies and roles......
-### IoT tracking
-### Device and Data Agnostic IoT telemetry
-It should not matter what data is being stored, so the telemetry messages need to embed the metadata. The devices can be real or simulated, as long as it is linked to a device certificate.
-## Non-Functional Requirements
-### Cost
-### Flexible Use Case
-## Other usages
-Some alternative uses include using as an interface replaying IoT sensor data
-...
 Both geograpical and non-geographical tracking (Rectangle with arbitrary dimensions)
 http://leafletjs.com/examples/crs-simple/crs-simple.html
 http://angular-ui.github.io/ui-leaflet/examples/0000-viewer.html#/layers/wms-with-different-projection-example
@@ -193,7 +201,7 @@ This tutorial was very useful to understand the different elements of CloudForma
 https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificates-on-aws-iot/
 It should be noted that while this tutorial was followed closely to implement Just-in-time registration, a great deal of effort was made to implement the tutorial as a CloudFormation template (the tutorial assumes use of AWS console and cli, which were not used). Furthermore, instead of adding inline policies in the lambda function, CloudFormation policies are attached to certificates. While following the guide, more time was spent in the CloudFormation developer documentation.
 
-# RTFM Resources
+# Manuals and Resources
 http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/DynamoDB/DocumentClient.html
 
 ## AWS IoT
@@ -267,9 +275,7 @@ Abstracted serverless microservice architecture. Serverless service is deployed 
 
 [4] http://docs.aws.amazon.com/iot/latest/developerguide/iot-rule-actions.html
 AWS IoT Result Actions - what to do when an IoT rule is triggered
-
-
-
+
 ## Code snippets used from:
 https://gist.github.com/johncmckim/5d149fb2416f38957c2d0e30f56c6aba
 
