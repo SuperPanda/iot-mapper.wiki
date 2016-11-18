@@ -1,4 +1,7 @@
 IMPORTANT: This device provisioning system requires support for TLSv1.2.
+It costs $5 USD every million messages. 
+
+
 
 ## BIGGEST HELP
 https://aws.amazon.com/blogs/iot/just-in-time-registration-of-device-certificates-on-aws-iot/
